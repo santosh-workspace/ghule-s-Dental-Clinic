@@ -57,12 +57,14 @@ taken verbatim from the client. **Nothing was fabricated.**
    values in `data/media.ts`. Each image has an illustration fallback, so the UI
    never breaks. Photographer credits (Pexels license) are recorded in
    `data/media.ts`; self-hosting the images is recommended for production.
-2. **Patient reviews** — The Reviews section is now a testimonial grid that
-   activates automatically when you add genuine reviews to `data/reviews.ts`
-   (switching on `AggregateRating` + `Review` schema at the same time). Until
-   then it shows a premium "View Google Reviews" card. Only add real, verifiable
-   reviews — fabricated testimonials are prohibited by the Content Rules and by
-   consumer-protection law, so no sample reviews are shipped.
+2. **Patient reviews** — The Reviews section is a premium testimonial layout
+   (rating summary, Google branding, stagger reveal, hover elevation). It
+   currently shows clearly-labeled **sample** reviews from `data/reviews.ts`
+   (`sampleReviews`) for design preview, using initials avatars (no fabricated
+   faces) and **no review schema**. Add genuine reviews to the `reviews` array
+   to replace the samples and switch on `AggregateRating` + `Review` schema.
+   Only real, verifiable reviews should be published — fabricated testimonials
+   are prohibited by the Content Rules and by consumer-protection law.
 3. **Logo** — a text wordmark + tooth mark is used by default. Drop a logo into
    `public/logos/` and update `components/shared/Logo.tsx` if a graphic logo exists.
 4. **Live domain** — set the real domain in `constants/site.ts` (`site.url`);

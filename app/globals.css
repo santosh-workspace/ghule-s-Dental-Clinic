@@ -68,6 +68,22 @@
 }
 .animate-floaty { animation: floaty 6s ease-in-out infinite; }
 
+/* Premium card glow on hover (primary-tinted elevation) */
+.card-glow { transition: box-shadow 0.35s ease, transform 0.35s ease, border-color 0.35s ease; }
+.card-glow:hover { box-shadow: 0 24px 50px -24px rgb(37 99 235 / 0.35); }
+
+/* Button sheen sweep on hover */
+.btn-sheen { position: relative; overflow: hidden; }
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.25) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+.btn-sheen:hover::after { transform: translateX(120%); }
+
 /* Motion Accessibility — respect prefers-reduced-motion (Animation Accessibility) */
 @media (prefers-reduced-motion: reduce) {
   *,

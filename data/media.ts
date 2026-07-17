@@ -18,6 +18,14 @@ export interface MediaImage {
 const pexels = (id: number, w = 1000) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
+/** About section — clinic environment image. */
+export const aboutImage: MediaImage = {
+  src: pexels(30902075, 1200),
+  alt: "Bright, clean and modern dental clinic interior",
+  credit: "Duy Tân Đại học / Pexels",
+  fallback: "chair",
+};
+
 /** Technology / Safety & Standards section. */
 export const techPhotos: MediaImage[] = [
   {

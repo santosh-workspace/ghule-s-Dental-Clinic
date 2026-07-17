@@ -1,6 +1,7 @@
 import { site } from "@/constants/site";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/animations/Reveal";
 import { scaleIn } from "@/animations/variants";
 import { Phone, Calendar, MessageCircle } from "lucide-react";
@@ -20,10 +21,12 @@ export function AppointmentCTA() {
                 find a time that works for you.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Button href="/contact" variant="gradient" size="lg" className="!bg-white !from-white !to-white !text-primary-700">
-                  <Calendar className="h-5 w-5" aria-hidden="true" />
-                  Book Appointment
-                </Button>
+                <MagneticButton>
+                  <Button href="/contact" variant="gradient" size="lg" className="!bg-white !from-white !to-white !text-primary-700">
+                    <Calendar className="h-5 w-5" aria-hidden="true" />
+                    Book Appointment
+                  </Button>
+                </MagneticButton>
                 <Button href={site.contact.phoneHref} size="lg" className="!bg-white/15 !text-white hover:!bg-white/25">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                   {site.contact.phone}

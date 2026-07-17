@@ -20,7 +20,7 @@ export function FeatureCard({
   image?: { src: string; alt: string; fallback: ArtName };
 }) {
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-neutral-0 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary-200 hover:shadow-lg">
+    <div className="group card-glow flex h-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-neutral-0 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary-200 hover:shadow-lg">
       {image ? (
         <ImageFade
           src={image.src}

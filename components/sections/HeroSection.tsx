@@ -4,6 +4,8 @@ import { site } from "@/constants/site";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/animations/Reveal";
+import { TextReveal } from "@/components/animations/TextReveal";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 import { fadeIn } from "@/animations/variants";
 
 /**
@@ -25,10 +27,12 @@ export function HeroSection() {
             Trusted Dental Care in Moshi, Pune
           </span>
 
-          <h1 className="text-h1">
-            Healthy Smiles, <span className="text-primary-600">Gentle Care</span> for Your
-            Whole Family
-          </h1>
+          <TextReveal
+            text="Healthy Smiles, Gentle Care for Your Whole Family"
+            as="h1"
+            className="text-h1"
+            highlight="Gentle Care"
+          />
 
           <p className="max-w-xl text-body-lg text-neutral-600">
             {site.tagline}. At {site.clinicName}, {site.doctor.name} offers comfortable,
@@ -37,10 +41,12 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button href="/contact" size="lg">
-              <Calendar className="h-5 w-5" aria-hidden="true" />
-              Book Appointment
-            </Button>
+            <MagneticButton>
+              <Button href="/contact" size="lg">
+                <Calendar className="h-5 w-5" aria-hidden="true" />
+                Book Appointment
+              </Button>
+            </MagneticButton>
             <Button href={site.contact.phoneHref} variant="secondary" size="lg">
               <Phone className="h-5 w-5" aria-hidden="true" />
               Call Now
