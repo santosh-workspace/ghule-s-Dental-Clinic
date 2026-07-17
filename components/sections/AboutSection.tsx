@@ -26,8 +26,8 @@ export function AboutSection() {
         <Reveal delay={0.1}>
           <ul className="flex flex-col gap-4">
             {points.map((p, i) => (
-              <li key={i} className="flex items-start gap-4 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary-50 text-primary-600">
+              <li key={i} className="group flex items-start gap-4 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-md">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary-50 text-primary-600 transition-transform duration-200 group-hover:scale-110">
                   <p.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <p className="text-body text-neutral-700">{p.text}</p>

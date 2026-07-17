@@ -15,12 +15,12 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-primary-600 text-white shadow-md hover:bg-primary-700 hover:shadow-lg active:scale-[0.98]",
+    "bg-primary-600 text-white shadow-md hover:bg-primary-700 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
   secondary:
-    "bg-primary-50 text-primary-700 hover:bg-primary-100 active:scale-[0.98]",
+    "bg-primary-50 text-primary-700 hover:bg-primary-100 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
   ghost: "text-primary-700 hover:bg-primary-50",
   gradient:
-    "bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-md hover:shadow-xl active:scale-[0.98]",
+    "bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
 };
 
 const sizes: Record<Size, string> = {

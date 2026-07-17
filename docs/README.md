@@ -49,9 +49,11 @@ taken verbatim from the client. **Nothing was fabricated.**
 
 ## Open items (need the client)
 
-1. **Clinic & gallery photos** — the Gallery currently shows branded placeholders.
-   Add real images to `public/images/` and map them in
-   `components/sections/GallerySection.tsx`.
+1. **Clinic & gallery photos** — Service cards, Technology, and Gallery now use
+   original brand illustrations (crisp inline SVG, no layout shift). These are
+   deliberately illustrations, not stock photos, so nothing misrepresents the
+   clinic. To use real photography, drop images into `public/images/` and swap
+   `DentalArt` for the `ImageFade` component (same slots, one-line change).
 2. **Patient reviews** — no reviews were supplied, so the Reviews section links to
    the clinic's Google profile instead of showing testimonials (fabricating
    reviews is not allowed). Add a real `ReviewCard` list + `AggregateRating`

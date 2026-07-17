@@ -15,8 +15,8 @@ export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-primary-50/60 via-white to-white">
       {/* Soft decorative background — atmosphere without noise (Design System) */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-secondary-100/50 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-primary-100/40 blur-3xl" aria-hidden="true" />
+      <div className="animate-floaty pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-secondary-100/50 blur-3xl" aria-hidden="true" />
+      <div className="animate-floaty pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-primary-100/40 blur-3xl [animation-delay:-3s]" aria-hidden="true" />
 
       <Container className="relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
         <Reveal variants={fadeIn} className="flex flex-col items-start gap-6">

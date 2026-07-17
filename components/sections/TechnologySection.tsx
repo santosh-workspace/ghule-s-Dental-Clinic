@@ -2,9 +2,13 @@ import { technologyPoints } from "@/data/technology";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { FeatureCard } from "@/components/cards/FeatureCard";
+import type { ArtName } from "@/components/illustrations/DentalArt";
 import { StaggerGroup } from "@/components/animations/StaggerGroup";
 import { StaggerItemClient } from "@/components/animations/StaggerItemClient";
 import { Reveal } from "@/components/animations/Reveal";
+
+/** Equipment/care illustrations mapped by position (existing palette). */
+const TECH_ART: ArtName[] = ["shield", "tools", "smile"];
 
 /** Technology Section — general, honest (no specific equipment claimed). */
 export function TechnologySection() {
@@ -17,9 +21,9 @@ export function TechnologySection() {
         />
       </Reveal>
       <StaggerGroup className="grid gap-6 md:grid-cols-3">
-        {technologyPoints.map((t) => (
+        {technologyPoints.map((t, i) => (
           <StaggerItemClient key={t.title}>
-            <FeatureCard icon={t.icon} title={t.title} description={t.description} />
+            <FeatureCard icon={t.icon} title={t.title} description={t.description} art={TECH_ART[i]} />
           </StaggerItemClient>
         ))}
       </StaggerGroup>

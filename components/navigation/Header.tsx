@@ -36,7 +36,7 @@ export function Header() {
       className={cn(
         "sticky top-0 z-50 w-full border-b transition-all duration-300",
         scrolled
-          ? "border-neutral-200 bg-white/90 backdrop-blur-md shadow-sm"
+          ? "border-neutral-200/80 bg-white/80 shadow-md backdrop-blur-lg supports-[backdrop-filter]:bg-white/70"
           : "border-transparent bg-white"
       )}
     >

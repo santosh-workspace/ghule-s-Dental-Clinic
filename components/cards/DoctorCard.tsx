@@ -1,26 +1,27 @@
-import Image from "next/image";
 import { site } from "@/constants/site";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
+import { ImageFade } from "@/components/shared/ImageFade";
 
 /** DoctorCard — Photo + Name + Degree + Experience + specialization (Card System).
- * headingLevel keeps the document outline correct wherever it is placed
- * (h3 under a section heading; h2 when it is the main content of a page). */
+ * headingLevel keeps the document outline correct wherever it is placed.
+ * Enhanced: premium portrait frame, image hover-zoom, skeleton→fade load. */
 export function DoctorCard({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
   const NameTag = headingLevel;
   return (
     <div className="grid gap-8 md:grid-cols-2 md:items-center">
-      <div className="relative mx-auto w-full max-w-sm">
-        <div className="absolute -inset-3 -z-10 rounded-2xl bg-gradient-to-br from-primary-100 to-secondary-100" />
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-neutral-200 shadow-lg">
-          <Image
-            src={site.doctor.photo}
-            alt={`${site.doctor.name}, ${site.doctor.qualification}`}
-            fill
-            sizes="(max-width: 768px) 90vw, 400px"
-            className="object-cover"
-          />
-        </div>
+      <div className="group relative mx-auto w-full max-w-sm">
+        {/* Layered gradient frame */}
+        <div className="absolute -inset-3 -z-10 rounded-[1.75rem] bg-gradient-to-br from-primary-100 to-secondary-100 transition-transform duration-500 group-hover:rotate-1" aria-hidden="true" />
+        <div className="absolute -inset-1 -z-10 rounded-2xl bg-gradient-to-tr from-secondary-100 to-primary-50 opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
+        <ImageFade
+          src={site.doctor.photo}
+          alt={`${site.doctor.name}, ${site.doctor.qualification}`}
+          fill
+          sizes="(max-width: 768px) 90vw, 400px"
+          className="aspect-[4/5] w-full rounded-2xl border border-neutral-200 shadow-lg transition-shadow duration-500 group-hover:shadow-xl"
+          imgClassName="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
       </div>
       <div className="flex flex-col gap-4">
         <Badge>
