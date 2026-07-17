@@ -1,6 +1,7 @@
 import { site } from "@/constants/site";
 import { services } from "@/data/services";
 import { faqs } from "@/data/faq";
+import { reviews } from "@/data/reviews";
 
 /**
  * Structured data — Schema System. Emitted as validated JSON-LD.
@@ -19,6 +20,27 @@ const openingHours = site.hours
 
 // Dentist is a subtype of LocalBusiness/MedicalBusiness — covers both.
 export function dentistSchema() {
+  // Only emit rating/review schema from GENUINE reviews (never fabricated).
+  const ratingSchema =
+    reviews.length > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: (
+              reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+            ).toFixed(1),
+            reviewCount: reviews.length,
+          },
+          review: reviews.map((r) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: r.name },
+            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+            reviewBody: r.text,
+            ...(r.date ? { datePublished: r.date } : {}),
+          })),
+        }
+      : {};
+
   return {
     "@context": "https://schema.org",
     "@type": "Dentist",
@@ -30,6 +52,7 @@ export function dentistSchema() {
     email: site.contact.email,
     image: site.doctor.photo,
     priceRange: "₹₹",
+    ...ratingSchema,
     address: {
       "@type": "PostalAddress",
       streetAddress: `${site.address.line1}, ${site.address.line2}`,

@@ -49,15 +49,20 @@ taken verbatim from the client. **Nothing was fabricated.**
 
 ## Open items (need the client)
 
-1. **Clinic & gallery photos** — Service cards, Technology, and Gallery now use
-   original brand illustrations (crisp inline SVG, no layout shift). These are
-   deliberately illustrations, not stock photos, so nothing misrepresents the
-   clinic. To use real photography, drop images into `public/images/` and swap
-   `DentalArt` for the `ImageFade` component (same slots, one-line change).
-2. **Patient reviews** — no reviews were supplied, so the Reviews section links to
-   the clinic's Google profile instead of showing testimonials (fabricating
-   reviews is not allowed). Add a real `ReviewCard` list + `AggregateRating`
-   schema only with genuine, verifiable reviews.
+1. **Clinic & gallery photos** — The Technology and Gallery sections now use
+   free stock photography from Pexels (see `data/media.ts`). These are generic,
+   decorative dental photos representing the type of care provided — **not photos
+   of this specific clinic**. For full authenticity, replace them with real
+   clinic photography: drop files into `public/images/` and update the `src`
+   values in `data/media.ts`. Each image has an illustration fallback, so the UI
+   never breaks. Photographer credits (Pexels license) are recorded in
+   `data/media.ts`; self-hosting the images is recommended for production.
+2. **Patient reviews** — The Reviews section is now a testimonial grid that
+   activates automatically when you add genuine reviews to `data/reviews.ts`
+   (switching on `AggregateRating` + `Review` schema at the same time). Until
+   then it shows a premium "View Google Reviews" card. Only add real, verifiable
+   reviews — fabricated testimonials are prohibited by the Content Rules and by
+   consumer-protection law, so no sample reviews are shipped.
 3. **Logo** — a text wordmark + tooth mark is used by default. Drop a logo into
    `public/logos/` and update `components/shared/Logo.tsx` if a graphic logo exists.
 4. **Live domain** — set the real domain in `constants/site.ts` (`site.url`);
