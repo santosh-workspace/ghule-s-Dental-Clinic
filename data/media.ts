@@ -48,3 +48,16 @@ export const galleryPhotos: MediaImage[] = [
   { src: pexels(20130737), alt: "Person with a healthy, bright smile", credit: "Boko Shots / Pexels", fallback: "smile", caption: "Healthy Smiles" },
   { src: pexels(7422519), alt: "Dental study models used for treatment planning", credit: "Emeric Kalil / Pexels", fallback: "shield", caption: "Careful Planning" },
 ];
+
+/** Our Services — a relevant photo per service (keyed by service slug).
+ *  Each has an illustration fallback so a failed image never breaks the card. */
+export const serviceImages: Record<string, MediaImage> = {
+  "dental-checkup": { src: pexels(5355715), alt: "Dentist giving a patient a check-up", credit: "Tima Miroshnichenko / Pexels", fallback: "care" },
+  "teeth-cleaning": { src: pexels(6528858), alt: "Close-up of a dental cleaning and examination", credit: "cottonbro studio / Pexels", fallback: "cleaning" },
+  "root-canal-treatment": { src: pexels(12745979), alt: "Dentist treating a patient with dental tools", credit: "Esma Karagoz / Pexels", fallback: "shield" },
+  "tooth-extraction": { src: pexels(19976604), alt: "Dentists performing a dental procedure", credit: "Pexels", fallback: "tools" },
+  "dental-fillings": { src: pexels(6812453), alt: "Dental chair and treatment equipment", credit: "Pavel Danilyuk / Pexels", fallback: "shield" },
+  "teeth-whitening": { src: pexels(20130737), alt: "Person with a bright, white smile", credit: "Boko Shots / Pexels", fallback: "smile" },
+  "braces-and-aligners": { src: pexels(7422519), alt: "Dental models showing teeth alignment", credit: "Emeric Kalil / Pexels", fallback: "chair" },
+  "crowns-and-bridges": { src: pexels(30902075), alt: "Modern dental clinic treatment room", credit: "Duy Tân Đại học / Pexels", fallback: "chair" },
+};
